@@ -1,0 +1,33 @@
+---
+import type { Publication } from '../data/research';
+import Icon from './Icon.astro';
+interface Props { pub: Publication }
+const { pub } = Astro.props;
+
+// Bold her name in the author list.
+const parts = pub.authors.split(/(Sen R)/);
+const statusLabel = { published: 'Published', 'in-press': 'In press', 'under-review': 'Under review' }[pub.status];
+---
+
+<li class="group py-5 first:pt-0 list-none">
+  <div class="flex flex-wrap items-center gap-2 mb-1.5">
+    <span class:list={[
+      'text-xs font-medium px-2 py-0.5 rounded-full',
+      pub.status === 'under-review' ? 'bg-surface-alt text-on-surface-muted' : 'bg-brand-soft text-brand',
+    ]}>{statusLabel}</span>
+    <span class="text-xs text-on-surface-muted">{pub.topic}</span>
+  </div>
+  <h3 class="font-semibold text-on-surface leading-snug">
+    {pub.url
+      ? <a href={pub.url} target="_blank" rel="noopener noreferrer" class="text-on-surface hover:text-brand">{pub.title}<Icon name="external" class="inline-block w-3.5 h-3.5 ml-1 -mt-0.5 opacity-60" /></a>
+      : pub.title}
+  </h3>
+  <p class="mt-1 text-sm text-on-surface-muted">
+    {parts.map((p) => p === 'Sen R' ? <strong class="font-semibold text-on-surface">Sen R</strong> : p)}
+  </p>
+  {pub.status !== 'under-review' && <p class="mt-1 text-sm">
+    <em class="text-on-surface">{pub.journal}</em>
+    {pub.year && <span class="text-on-surface-muted"> · {pub.year}</span>}
+    {pub.note && <span class="text-on-surface-muted"> · {pub.note}</span>}
+  </p>}
+</li>

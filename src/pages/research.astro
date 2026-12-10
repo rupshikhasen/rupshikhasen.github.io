@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PublicationItem from '../components/PublicationItem.astro';
+import { site } from '../data/site';
+import { publications, presentations } from '../data/research';
+import Icon from '../components/Icon.astro';
+
+const peerReviewed = publications.filter((p) => p.status !== 'under-review');
+const underReview = publications.filter((p) => p.status === 'under-review');
+const talks = [...presentations].sort((a, b) => b.sortDate.localeCompare(a.sortDate));
+const bold = (s: string) => s.split(/(Sen R)/);
+---
+
+<BaseLayout title={`Research | ${site.name}`} description="Publications and conference presentations by Rupshikha Sen in pharmacoepidemiology, pharmacovigilance and drug policy.">
+  <div class="py-12 sm:py-16">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <header class="mb-12">
+        <h1 class="text-3xl sm:text-4xl font-bold text-on-surface">Publications &amp; presentations</h1>
+        <p class="mt-4 text-on-surface-muted leading-relaxed">
+          Publications and conference presentations on drug safety, signal detection, FDA risk evaluation and
+          mitigation strategies, medication use in older adults, and drug utilization management.
+        </p>
+        <nav class="mt-6 flex flex-wrap gap-2 text-sm" aria-label="On this page">
+          <a href="#articles" class="px-3 py-1 rounded-full border border-border hover:border-brand">Articles ({peerReviewed.length})</a>
+          <a href="#under-review" class="px-3 py-1 rounded-full border border-border hover:border-brand">Under review ({underReview.length})</a>
+          <a href="#presentations" class="px-3 py-1 rounded-full border border-border hover:border-brand">Presentations ({talks.length})</a>
+        </nav>
+      </header>
+
+      <section id="articles" class="mb-14 scroll-mt-24">
+        <h2 class="text-xl font-bold text-on-surface mb-6 pb-2 border-b border-border">Peer-reviewed articles</h2>
+        <ul class="divide-y divide-border">
+          {peerReviewed.map((pub) => <PublicationItem pub={pub} />)}
+        </ul>
+      </section>
+
+      <section id="under-review" class="mb-14 scroll-mt-24">
+        <h2 class="text-xl font-bold text-on-surface mb-6 pb-2 border-b border-border">Under review</h2>
+        <ul class="divide-y divide-border">
+          {underReview.map((pub) => <PublicationItem pub={pub} />)}
+        </ul>
+      </section>
+
+      <section id="presentations" class="mb-14 scroll-mt-24">
+        <h2 class="text-xl font-bold text-on-surface mb-6 pb-2 border-b border-border">Conference presentations</h2>
+        <ol class="space-y-6">
+          {talks.map((t) => (
+            <li class="grid sm:grid-cols-[8rem_1fr] gap-1 sm:gap-6">
+              <div class="text-sm text-on-surface-muted pt-0.5">{t.date}</div>
+              <div>
+                <p class="text-xs font-medium text-brand mb-1">{t.meeting} · {t.location} · {t.format}</p>
+                <h3 class="font-semibold text-on-surface leading-snug">
+                  {t.url
+                    ? <a href={t.url} target="_blank" rel="noopener noreferrer" class="text-on-surface hover:text-brand">{t.title}<Icon name="external" class="inline-block w-3.5 h-3.5 ml-1 -mt-0.5 opacity-60" /></a>
+                    : t.title}
+                </h3>
+                {t.authors && <p class="mt-1 text-sm text-on-surface-muted">
+                  {bold(t.authors).map((p) => p === 'Sen R' ? <strong class="font-semibold text-on-surface">Sen R</strong> : p)}
+                </p>}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+    </div>
+  </div>
+</BaseLayout>

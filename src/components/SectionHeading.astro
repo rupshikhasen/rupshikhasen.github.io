@@ -1,0 +1,11 @@
+---
+interface Props { title: string; href?: string; linkText?: string; eyebrow?: string }
+const { title, href, linkText = 'View all', eyebrow } = Astro.props;
+---
+<div class="flex items-end justify-between gap-4 mb-6">
+  <div>
+    {eyebrow && <p class="text-xs font-semibold uppercase tracking-wider text-brand mb-1">{eyebrow}</p>}
+    <h2 class="text-2xl font-bold text-on-surface">{title}</h2>
+  </div>
+  {href && <a href={href} class="text-sm font-medium text-brand hover:underline whitespace-nowrap">{linkText} &rarr;</a>}
+</div>

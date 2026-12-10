@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Timeline from '../components/Timeline.astro';
+import Icon from '../components/Icon.astro';
+import { site, teaching, certificates, trainingProjects } from '../data/site';
+---
+
+<BaseLayout title={`Experience | ${site.name}`} description="Experience and education of Rupshikha Sen, postdoctoral researcher in pharmacoepidemiology at Sanofi and Johns Hopkins University.">
+  <div class="py-12 sm:py-16">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <header class="flex flex-col sm:flex-row items-center sm:items-start gap-8 mb-14">
+        <img src={site.photo} alt={`Portrait of ${site.name}`} width="480" height="640"
+             class="w-32 h-32 rounded-full object-cover object-top border-2 border-border flex-shrink-0" />
+        <div>
+          <h1 class="text-3xl sm:text-4xl font-bold text-on-surface mb-4">About</h1>
+          <div class="space-y-3 text-on-surface-muted leading-relaxed">
+            <p>
+              I am a postdoctoral researcher in pharmacoepidemiology with Sanofi and Johns Hopkins University. I work on
+              pharmacovigilance, FDA risk evaluation and mitigation strategies (REMS), and drug utilization policy.
+            </p>
+          </div>
+          <a href={site.cv} target="_blank" rel="noopener"
+             class="inline-flex items-center gap-2 mt-5 px-5 py-2.5 rounded-lg bg-brand text-on-brand font-medium text-sm hover:bg-brand-hover hover:text-on-brand transition-colors">
+            <Icon name="download" class="w-4 h-4" /> Download CV
+          </a>
+        </div>
+      </header>
+
+      <section class="mb-14">
+        <h2 class="text-xl font-bold text-on-surface mb-6 pb-2 border-b border-border">Experience &amp; education</h2>
+        <Timeline />
+      </section>
+
+      <div class="grid gap-10 sm:grid-cols-2 mb-14">
+        <section>
+          <h2 class="text-xl font-bold text-on-surface mb-4 pb-2 border-b border-border">Teaching</h2>
+          <p class="text-sm text-on-surface-muted mb-3">Teaching Assistant, Johns Hopkins Bloomberg School of Public Health</p>
+          <ul class="space-y-2">
+            {teaching.map((c) => (
+              <li class="text-sm"><span class="font-mono text-xs text-on-surface-muted mr-2">{c.code}</span><span class="text-on-surface">{c.name}</span></li>
+            ))}
+          </ul>
+        </section>
+        <section>
+          <h2 class="text-xl font-bold text-on-surface mb-4 pb-2 border-b border-border">Certificates</h2>
+          <p class="text-sm text-on-surface-muted mb-3">Johns Hopkins Bloomberg School of Public Health</p>
+          <ul class="space-y-2">
+            {certificates.map((c) => (
+              <li class="text-sm flex justify-between gap-4"><span class="text-on-surface">{c.name}</span><span class="text-on-surface-muted whitespace-nowrap">{c.date}</span></li>
+            ))}
+          </ul>
+        </section>
+      </div>
+
+      <section>
+        <h2 class="text-xl font-bold text-on-surface mb-6 pb-2 border-b border-border">Selected training projects</h2>
+        <div class="grid gap-4 sm:grid-cols-2">
+          {trainingProjects.map((p) => (
+            <div class="rounded-xl border border-border p-5">
+              <h3 class="font-semibold text-on-surface text-sm">{p.title}</h3>
+              <p class="mt-1.5 text-sm text-on-surface-muted leading-relaxed">{p.body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  </div>
+</BaseLayout>

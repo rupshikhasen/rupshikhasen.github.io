@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import PublicationItem from '../components/PublicationItem.astro';
+import { site, focusAreas } from '../data/site';
+import { publications } from '../data/research';
+
+const accepted = publications.filter((p) => p.status !== 'under-review');
+const selected = accepted.slice(0, 3);
+// Journals she has published (or is in press) in, in list order, de-duplicated.
+const journals = [...new Set(accepted.map((p) => p.journal).filter(Boolean))];
+---
+
+<BaseLayout title={`${site.name}, ${site.credentials} | Pharmacoepidemiology`}>
+  <!-- Hero -->
+  <section class="relative overflow-hidden">
+    <div class="absolute inset-0 -z-10 bg-gradient-to-b from-brand-soft to-transparent" aria-hidden="true"></div>
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 pt-12 pb-16 sm:pt-20 sm:pb-20">
+      <div class="grid gap-10 md:grid-cols-[1fr_auto] md:items-center">
+        <div class="order-2 md:order-1">
+          <p class="inline-flex items-center gap-2 text-xs font-medium px-3 py-1 rounded-full border border-border bg-surface text-on-surface-muted mb-5">
+            <span class="w-1.5 h-1.5 rounded-full bg-brand"></span>
+            {site.affiliation}
+          </p>
+          <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-on-surface">
+            {site.name}<span class="text-on-surface-muted font-semibold text-2xl sm:text-3xl">, {site.credentials}</span>
+          </h1>
+          <p class="mt-3 text-lg font-medium text-brand">{site.role}</p>
+          <p class="mt-4 text-lg text-on-surface-muted leading-relaxed max-w-xl">{site.tagline}</p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="/research" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-brand text-on-brand font-medium text-sm hover:bg-brand-hover hover:text-on-brand transition-colors">
+              Research &amp; publications <Icon name="arrow" class="w-4 h-4" />
+            </a>
+            <a href={site.cv} target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-border bg-surface text-on-surface font-medium text-sm hover:border-brand hover:text-brand transition-colors">
+              <Icon name="download" class="w-4 h-4" /> Download CV
+            </a>
+            <a href={`mailto:${site.email}`} class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-on-surface-muted font-medium text-sm hover:text-brand transition-colors">
+              <Icon name="mail" class="w-4 h-4" /> Email
+            </a>
+          </div>
+        </div>
+        <div class="order-1 md:order-2 flex justify-center">
+          <div class="relative">
+            <div class="absolute -inset-3 rounded-[2rem] bg-brand-soft border border-border rotate-3" aria-hidden="true"></div>
+            <img src={site.photo} alt={`Portrait of ${site.name}`} width="480" height="640"
+                 class="relative w-48 sm:w-60 md:w-64 aspect-[3/4] object-cover rounded-3xl border border-border shadow-xl" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Published in: derived from research.ts, so it stays current as papers are added -->
+  <section class="border-y border-border bg-surface">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row sm:items-center gap-x-6 gap-y-2">
+      <p class="text-xs font-semibold uppercase tracking-wider text-on-surface-muted whitespace-nowrap">Published in</p>
+      <ul class="flex flex-wrap items-center gap-x-5 gap-y-1">
+        {journals.map((j) => <li class="font-serif italic text-on-surface">{j}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Focus areas -->
+  <section class="py-16">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <SectionHeading title="Research" />
+      <div class="grid gap-6 sm:grid-cols-2">
+        {focusAreas.map((f) => (
+          <div class="rounded-2xl border border-border bg-surface p-6 transition-all hover:border-brand hover:shadow-lg hover:-translate-y-0.5">
+            <div class="w-10 h-10 rounded-xl bg-brand-soft text-brand grid place-items-center mb-4">
+              <Icon name={f.icon as any} class="w-5 h-5" />
+            </div>
+            <h3 class="font-semibold text-on-surface">{f.title}</h3>
+            <p class="mt-2 text-sm text-on-surface-muted leading-relaxed">{f.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Selected publications -->
+  <section class="py-16 bg-surface-alt border-y border-border">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <SectionHeading title="Selected publications" href="/research" linkText="All research" />
+      <ul class="divide-y divide-border rounded-2xl border border-border bg-surface px-6 py-6">
+        {selected.map((pub) => <PublicationItem pub={pub} />)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="pb-16">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl bg-brand text-on-brand px-8 py-10 sm:px-12 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <div>
+          <h2 class="text-2xl font-bold">Contact</h2>
+          <p class="mt-2 opacity-90 max-w-lg">For research questions or collaboration, email me.</p>
+        </div>
+        <a href={`mailto:${site.email}`} class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-surface text-brand font-semibold text-sm hover:opacity-90 hover:text-brand transition-opacity whitespace-nowrap">
+          <Icon name="mail" class="w-4 h-4" /> {site.email}
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

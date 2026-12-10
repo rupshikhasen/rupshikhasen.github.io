@@ -1,6 +1,20 @@
-_site
-.sass-cache
-.jekyll-cache
-.jekyll-metadata
-vendor
+# Astro
+dist/
+node_modules/
+.astro/
+
+# OS
 .DS_Store
+
+# Editor
+*.swp
+*.swo
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+
+# Environment
+.env
+.env.*

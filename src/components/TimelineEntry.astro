@@ -1,0 +1,31 @@
+---
+import type { TimelineItem } from '../data/timeline';
+type Props = TimelineItem;
+
+const { title, company, image, date, points, type } = Astro.props;
+const initials = company.split(/[\s&·]+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('');
+---
+
+<li class="relative flex gap-4 sm:gap-6 list-none">
+  <div class="flex-shrink-0 w-12 h-12 rounded-full border border-border bg-white overflow-hidden z-10 grid place-items-center">
+    {image
+      ? <img src={image} alt="" class="w-full h-full object-contain p-1.5" loading="lazy" />
+      : <span class="text-sm font-semibold text-brand">{initials}</span>}
+  </div>
+  <div class="flex-1 pb-2">
+    <div class="flex flex-wrap items-center gap-2 mb-1">
+      <span class:list={[
+        'text-xs px-2 py-0.5 rounded-full',
+        type === 'education' ? 'bg-brand-soft text-brand' : 'bg-surface-alt text-on-surface-muted'
+      ]}>
+        {type === 'work' ? 'Work' : 'Education'}
+      </span>
+      <span class="text-xs text-on-surface-muted">{date}</span>
+    </div>
+    <h3 class="font-semibold text-on-surface">{title}</h3>
+    <p class="text-sm text-on-surface-muted">{company}</p>
+    <ul class="mt-2 space-y-1 text-sm text-on-surface-muted leading-relaxed list-disc pl-4 marker:text-border">
+      {points.map((p) => <li>{p}</li>)}
+    </ul>
+  </div>
+</li>
